@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>STAR Auto Care</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{background:#0a0a12;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding-bottom:80px;max-width:430px;margin:0 auto;position:relative;overflow-x:hidden;}
+  .screen{display:none}
+  .screen.active{display:block}
+
+  /* Aurora BG */
+  body::before{content:'';position:fixed;top:0;left:0;right:0;height:260px;background:radial-gradient(ellipse at 30% 0%,rgba(246,255,0,0.13) 0%,transparent 60%),radial-gradient(ellipse at 80% 0%,rgba(255,122,0,0.18) 0%,transparent 55%),radial-gradient(ellipse at 60% 10%,rgba(120,80,255,0.12) 0%,transparent 50%);pointer-events:none;z-index:0;}
+
+  /* Tab Bar */
+  .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(10,10,22,0.97);border-top:1px solid rgba(246,255,0,0.15);display:flex;justify-content:space-around;align-items:center;z-index:999;padding:6px 0 10px;backdrop-filter:blur(16px);}
+  .tab{background:none;border:none;color:#666;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:10px;transition:all 0.2s;min-width:44px;}
+  .tab-icon{font-size:20px;line-height:1;}
+  .tab-label{font-size:9px;letter-spacing:0.3px;text-transform:uppercase;font-weight:600;}
+  .tab.tabon{color:#F6FF00;}
+  .tab.tabon .tab-icon{filter:drop-shadow(0 0 6px #F6FF00);}
+
+  /* Common */
+  .screen-wrap{padding:0 16px 20px;}
+  .app-header{padding:52px 20px 20px;position:relative;z-index:1;}
+  .wordmark{font-size:26px;font-weight:900;letter-spacing:-0.5px;color:#fff;}
+  .wordmark span{color:#F6FF00;}
+  .wordmark em{color:#FF7A00;font-style:normal;}
+  .header-sub{font-size:13px;color:#888;margin-top:2px;}
+
+  /* Cards */
+  .card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden;}
+  .card-glow{border-color:rgba(246,255,0,0.2);box-shadow:0 0 20px rgba(246,255,0,0.06);}
+
+  /* Buttons */
+  .btn-primary{background:#F6FF00;color:#0a0a12;border:none;border-radius:14px;padding:14px 24px;font-size:15px;font-weight:800;cursor:pointer;width:100%;letter-spacing:0.2px;transition:all 0.2s;box-shadow:0 4px 20px rgba(246,255,0,0.25);}
+  .btn-primary:active{transform:scale(0.97);box-shadow:0 2px 10px rgba(246,255,0,0.15);}
+  .btn-secondary{background:rgba(255,122,0,0.15);color:#FF7A00;border:1px solid rgba(255,122,0,0.35);border-radius:14px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all 0.2s;}
+  .btn-secondary:active{transform:scale(0.97);}
+  .btn-outline{background:transparent;color:#F6FF00;border:1.5px solid rgba(246,255,0,0.4);border-radius:12px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+  .btn-sm{padding:9px 18px;font-size:13px;border-radius:10px;}
+
+  /* Section labels */
+  .section-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A00;margin-bottom:10px;margin-top:22px;}
+
+  /* Pill badge */
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.5px;}
+  .pill-yellow{background:rgba(246,255,0,0.15);color:#F6FF00;border:1px solid rgba(246,255,0,0.3);}
+  .pill-orange{background:rgba(255,122,0,0.15);color:#FF7A00;border:1px solid rgba(255,122,0,0.3);}
+  .pill-green{background:rgba(0,220,130,0.12);color:#00dc82;border:1px solid rgba(0,220,130,0.25);}
+  .pill-purple{background:rgba(140,80,255,0.15);color:#a070ff;border:1px solid rgba(140,80,255,0.3);}
+
+  /* Stars */
+  .stars{color:#F6FF00;font-size:14px;letter-spacing:1px;}
+
+  /* Divider */
+  .divider{height:1px;background:rgba(255,255,255,0.07);margin:16px 0;}
+
+  /* Avatar */
+  .avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;}
+  .avatar-y{background:rgba(246,255,0,0.15);color:#F6FF00;}
+  .avatar-o{background:rgba(255,122,0,0.15);color:#FF7A00;}
+
+  /* Row flex */
+  .row{display:flex;align-items:center;gap:12px;}
+  .row-between{display:flex;align-items:center;justify-content:space-between;}
+
+  /* Input */
+  .field-label{font-size:11px;font-weight:700;color:#888;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
+  .field-input{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 14px;font-size:14px;color:#fff;width:100%;margin-bottom:14px;outline:none;transition:border 0.2s;}
+  .field-input:focus{border-color:rgba(246,255,0,0.5);}
+  .field-select{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 14px;font-size:14px;color:#fff;width:100%;margin-bottom:14px;outline:none;appearance:none;-webkit-appearance:none;}
+  option{background:#1a1a2e;color:#fff;}
+
+  /* Map placeholder */
+  .map-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:18px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:36px;color:#FF7A00;position:relative;overflow:hidden;}
+  .map-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(255,122,0,0.1),transparent 70%),radial-gradient(ellipse at 70% 70%,rgba(246,255,0,0.07),transparent 60%);}
+  .map-label{font-size:13px;color:#aaa;z-index:1;}
+  .map-addr{font-size:11px;color:#F6FF00;z-index:1;}
+
+  /* Notification item */
+  .notif-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .notif-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .notif-dot.yellow{background:#F6FF00;box-shadow:0 0 6px #F6FF00;}
+  .notif-dot.orange{background:#FF7A00;box-shadow:0 0 6px #FF7A00;}
+  .notif-dot.gray{background:#444;}
+
+  /* Service card */
+  .svc-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .svc-icon{font-size:28px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:rgba(246,255,0,0.08);border-radius:12px;flex-shrink:0;}
+  .svc-info{flex:1;}
+  .svc-name{font-size:15px;font-weight:700;}
+  .svc-desc{font-size:11px;color:#888;margin-top:2px;}
+  .svc-price{font-size:15px;font-weight:800;color:#F6FF00;}
+
+  /* Progress bar */
+  .progress-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-top:8px;}
+  .progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#F6FF00,#FF7A00);}
+
+  /* Review card */
+  .review-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:15px;margin-bottom:12px;}
+
+  /* Profile stat */
+  .stat-box{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 10px;text-align:center;}
+  .stat-val{font-size:22px;font-weight:900;color:#F6FF00;}
+  .stat-key{font-size:10px;color:#888;margin-top:2px;text-transform:uppercase;letter-spacing:0.5px;}
+
+  /* Booking step */
+  .step-num{width:28px;height:28px;border-radius:50%;background:#F6FF00;color:#0a0a12;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-line{width:2px;height:20px;background:rgba(246,255,0,0.2);margin:2px auto;}
+
+  /* Time slot grid */
+  .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+  .slot{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 4px;text-align:center;font-size:13px;font-weight:600;color:#ccc;cursor:pointer;transition:all 0.2s;}
+  .slot.selected,.slot:active{background:rgba(246,255,0,0.12);border-color:#F6FF00;color:#F6FF00;}
+  .slot.taken{color:#444;border-color:rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);cursor:default;}
+</style>
+</head>
+<body>
+
+<!-- BOTTOM TAB BAR -->
+<div class="tabbar">
+  <button class="tab tabon" id="tab-home" onclick="showScreen('screen-home')"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></button>
+  <button class="tab" id="tab-book" onclick="showScreen('screen-book')"><span class="tab-icon">📅</span><span class="tab-label">Book</span></button>
+  <button class="tab" id="tab-services" onclick="showScreen('screen-services')"><span class="tab-icon">🛠️</span><span class="tab-label">Services</span></button>
+  <button class="tab" id="tab-profile" onclick="showScreen('screen-profile')"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></button>
+  <button class="tab" id="tab-more" onclick="showScreen('screen-more')"><span class="tab-icon">⚙️</span><span class="tab-label">More</span></button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: HOME                           -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen active" id="screen-home">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Your trusted auto service partner</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Hero card -->
+    <div class="card card-glow" style="background:linear-gradient(135deg,rgba(246,255,0,0.08),rgba(255,122,0,0.06));padding:20px;">
+      <div style="font-size:12px;font-weight:700;color:#FF7A00;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Good Morning, Alex 👋</div>
+      <div style="font-size:20px;font-weight:800;line-height:1.2;margin-bottom:4px;">Next Service Due</div>
+      <div style="font-size:13px;color:#aaa;margin-bottom:16px;">Oil Change — Est. in 800 km or 3 weeks</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+      <div style="font-size:10px;color:#666;margin-top:5px;">72% of service interval used</div>
+      <button class="btn-primary" style="margin-top:16px;" onclick="showScreen('screen-book')">Book Service Now</button>
+    </div>
+
+    <!-- Upcoming appt -->
+    <div class="section-label">Upcoming Appointment</div>
+    <div class="card" onclick="showScreen('screen-profile')">
+      <div class="row-between">
+        <div class="row">
+          <div style="font-size:30px;">📅</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;">Full Service + Inspection</div>
+            <div style="font-size:12px;color:#888;margin-top:2px;">Tue, Jan 28 · 10:00 AM</div>
+          </div>
+        </div>
+        <span class="pill pill-green">Confirmed</span>
+      </div>
+      <div class="divider"></div>
+      <div class="row" style="gap:16px;">
+        <button class="btn-outline btn-sm" onclick="showScreen('screen-map')">📍 Directions</button>
+        <button class="btn-secondary btn-sm" style="flex:1;" onclick="showScreen('screen-book')">Reschedule</button>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="section-label">Quick Actions</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div class="card" style="text-align:center;padding:18px 10px;cursor:pointer;" onclick="showScreen('screen-book')">
+        <div style="font-size:28px;margin-bottom:6px;">🔧</div>
+        <div style="font-size:13px;font-weight:700;">Book Service</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Schedule now</div>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 10px;cursor:pointer;" onclick="showScreen('screen-services')">
+        <div style="font-size:28px;margin-bottom:6px;">📋</div>
+        <div style="font-size:13px;font-weight:700;">Services</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">View all options</div>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 10px;cursor:pointer;" onclick="showScreen('screen-reviews')">
+        <div style="font-size:28px;margin-bottom:6px;">⭐</div>
+        <div style="font-size:13px;font-weight:700;">Reviews</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">4.9 rating</div>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 10px;cursor:pointer;" onclick="showScreen('screen-map')">
+        <div style="font-size:28px;margin-bottom:6px;">📍</div>
+        <div style="font-size:13px;font-weight:700;">Find Us</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Get directions</div>
+      </div>
+    </div>
+
+    <!-- Popular services -->
+    <div class="section-label">Popular Services</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;">
+      <div style="flex-shrink:0;background:rgba(246,255,0,0.07);border:1px solid rgba(246,255,0,0.15);border-radius:14px;padding:14px 16px;min-width:130px;cursor:pointer;" onclick="showScreen('screen-services')">
+        <div style="font-size:24px;margin-bottom:6px;">🛢️</div>
+        <div style="font-size:13px;font-weight:700;">Oil Change</div>
+        <div style="font-size:12px;color:#F6FF00;margin-top:4px;">from $49</div>
+      </div>
+      <div style="flex-shrink:0;background:rgba(255,122,0,0.07);border:1px solid rgba(255,122,0,0.15);border-radius:14px;padding:14px 16px;min-width:130px;cursor:pointer;" onclick="showScreen('screen-services')">
+        <div style="font-size:24px;margin-bottom:6px;">🛞</div>
+        <div style="font-size:13px;font-weight:700;">Tire Rotation</div>
+        <div style="font-size:12px;color:#FF7A00;margin-top:4px;">from $35</div>
+      </div>
+      <div style="flex-shrink:0;background:rgba(140,80,255,0.07);border:1px solid rgba(140,80,255,0.15);border-radius:14px;padding:14px 16px;min-width:130px;cursor:pointer;" onclick="showScreen('screen-services')">
+        <div style="font-size:24px;margin-bottom:6px;">🔋</div>
+        <div style="font-size:13px;font-weight:700;">Battery Test</div>
+        <div style="font-size:12px;color:#a070ff;margin-top:4px;">Free</div>
+      </div>
+    </div>
+
+    <!-- Notification nudge -->
+    <div style="margin-top:14px;"></div>
+    <div class="card" style="background:rgba(255,122,0,0.06);border-color:rgba(255,122,0,0.2);display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="showScreen('screen-notifications')">
+      <div style="font-size:26px;">🔔</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:700;">Enable Reminders</div>
+        <div style="font-size:11px;color:#888;margin-top:1px;">Never miss a service due date</div>
+      </div>
+      <div style="color:#FF7A00;font-size:18px;">›</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: BOOK                           -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-book">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Book an Appointment</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Steps indicator -->
+    <div style="display:flex;align-items:center;gap:0;margin-bottom:24px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;">
+        <div class="step-num">1</div>
+        <div style="font-size:9px;color:#F6FF00;text-transform:uppercase;letter-spacing:0.5px;">Service</div>
+      </div>
+      <div style="flex:1;height:2px;background:rgba(246,255,0,0.2);margin-bottom:14px;"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;">
+        <div class="step-num" style="background:rgba(255,255,255,0.1);color:#888;">2</div>
+        <div style="font-size:9px;color:#666;text-transform:uppercase;letter-spacing:0.5px;">Date</div>
+      </div>
+      <div style="flex:1;height:2px;background:rgba(255,255,255,0.08);margin-bottom:14px;"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;">
+        <div class="step-num" style="background:rgba(255,255,255,0.1);color:#888;">3</div>
+        <div style="font-size:9px;color:#666;text-transform:uppercase;letter-spacing:0.5px;">Confirm</div>
+      </div>
+    </div>
+
+    <!-- Vehicle -->
+    <div class="section-label">Your Vehicle</div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <div style="font-size:30px;">🚗</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;">2021 Honda Accord</div>
+        <div style="font-size:12px;color:#888;">Plate: ABC-1234 · 54,200 km</div>
+      </div>
+      <span class="pill pill-green">Active</span>
+    </div>
+
+    <!-- Select service -->
+    <div class="section-label">Select Service</div>
+    <div class="field-label">Service Type</div>
+    <select class="field-select">
+      <option>🛢️ Oil Change — Full Synthetic</option>
+      <option>🛞 Tire Rotation & Balance</option>
+      <option>🔋 Battery Replacement</option>
+      <option>🧰 Full Inspection Service</option>
+      <option>🌡️ A/C System Service</option>
+      <option>🛑 Brake Pad Replacement</option>
+    </select>
+
+    <!-- Date -->
+    <div class="section-label">Select Date</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px;">
+      <div style="text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;">
+        <div style="font-size:9px;color:#888;text-transform:uppercase;">Mon</div>
+        <div style="font-size:15px;font-weight:800;margin-top:2px;color:#555;">27</div>
+      </div>
+      <div style="text-align:center;padding:10px 4px;border-radius:12px;background:rgba(246,255,0,0.12);border:1.5px solid #F6FF00;cursor:pointer;">
+        <div style="font-size:9px;color:#F6FF00;text-transform:uppercase;">Tue</div>
+        <div style="font-size:15px;font-weight:800;margin-top:2px;color:#F6FF00;">28</div>
+      </div>
+      <div style="text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;">
+        <div style="font-size:9px;color:#888;text-transform:uppercase;">Wed</div>
+        <div style="font-size:15px;font-weight:800;margin-top:2px;">29</div>
+      </div>
+      <div style="text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;">
+        <div style="font-size:9px;color:#888;text-transform:uppercase;">Thu</div>
+        <div style="font-size:15px;font-weight:800;margin-top:2px;">30</div>
+      </div>
+      <div style="text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;">
+        <div style="font-size:9px;color:#888;text-transform:uppercase;">Fri</div>
+        <div style="font-size:15px;font-weight:800;margin-top:2px;">31</div>
+      </div>
+    </div>
+
+    <!-- Time slots -->
+    <div class="section-label">Select Time</div>
+    <div class="slot-grid">
+      <div class="slot taken">8:00 AM</div>
+      <div class="slot taken">9:00 AM</div>
+      <div class="slot selected">10:00 AM</div>
+      <div class="slot">11:00 AM</div>
+      <div class="slot">1:00 PM</div>
+      <div class="slot">2:00 PM</div>
+      <div class="slot taken">3:00 PM</div>
+      <div class="slot">4:00 PM</div>
+      <div class="slot">5:00 PM</div>
+    </div>
+
+    <!-- Notes -->
+    <div class="section-label">Notes (Optional)</div>
+    <textarea class="field-input" rows="3" placeholder="E.g. Check the left rear tire noise..." style="resize:none;font-family:inherit;"></textarea>
+
+    <!-- Summary -->
+    <div class="card" style="background:rgba(246,255,0,0.05);border-color:rgba(246,255,0,0.15);margin-top:4px;">
+      <div style="font-size:13px;font-weight:700;color:#F6FF00;margin-bottom:10px;">Booking Summary</div>
+      <div class="row-between" style="margin-bottom:6px;"><span style="font-size:13px;color:#aaa;">Service</span><span style="font-size:13px;font-weight:700;">Oil Change</span></div>
+      <div class="row-between" style="margin-bottom:6px;"><span style="font-size:13px;color:#aaa;">Date & Time</span><span style="font-size:13px;font-weight:700;">Tue Jan 28 · 10:00 AM</span></div>
+      <div class="row-between" style="margin-bottom:6px;"><span style="font-size:13px;color:#aaa;">Est. Duration</span><span style="font-size:13px;font-weight:700;">~45 min</span></div>
+      <div class="divider"></div>
+      <div class="row-between"><span style="font-size:14px;font-weight:700;">Estimated Total</span><span style="font-size:16px;font-weight:900;color:#F6FF00;">$69.00</span></div>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-confirm')">Confirm Booking →</button>
+    <div style="height:10px;"></div>
+    <button class="btn-secondary" onclick="showScreen('screen-home')">Cancel</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: CONFIRM                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-confirm">
+  <div style="padding:60px 24px 24px;text-align:center;position:relative;z-index:1;">
+    <div style="font-size:70px;margin-bottom:16px;">✅</div>
+    <div style="font-size:24px;font-weight:900;margin-bottom:6px;">Booking Confirmed!</div>
+    <div style="font-size:14px;color:#888;">Your appointment has been scheduled. A reminder will be sent 24 hours before.</div>
+  </div>
+  <div class="screen-wrap">
+    <div class="card card-glow" style="background:linear-gradient(135deg,rgba(246,255,0,0.07),rgba(255,122,0,0.05));padding:20px;">
+      <div style="font-size:12px;font-weight:700;color:#FF7A00;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Appointment Details</div>
+      <div class="row" style="margin-bottom:12px;">
+        <div style="font-size:22px;">🛢️</div>
+        <div>
+          <div style="font-size:15px;font-weight:700;">Oil Change — Full Synthetic</div>
+          <div style="font-size:12px;color:#888;">2021 Honda Accord</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin-bottom:8px;"><span style="font-size:13px;color:#aaa;">📅 Date</span><span style="font-size:13px;font-weight:700;">Tue, Jan 28, 2025</span></div>
+      <div class="row-between" style="margin-bottom:8px;"><span style="font-size:13px;color:#aaa;">⏰ Time</span><span style="font-size:13px;font-weight:700;">10:00 AM</span></div>
+      <div class="row-between" style="margin-bottom:8px;"><span style="font-size:13px;color:#aaa;">📍 Location</span><span style="font-size:13px;font-weight:700;">STAR Auto Care</span></div>
+      <div class="row-between"><span style="font-size:13px;color:#aaa;">💰 Total</span><span style="font-size:15px;font-weight:900;color:#F6FF00;">$69.00</span></div>
+      <div class="divider"></div>
+      <div style="background:rgba(0,220,130,0.08);border:1px solid rgba(0,220,130,0.2);border-radius:10px;padding:10px 12px;text-align:center;">
+        <div style="font-size:11px;font-weight:700;color:#00dc82;letter-spacing:0.5px;">CONFIRMATION #STR-20250128-447</div>
+      </div>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-secondary" onclick="showScreen('screen-notifications')">🔔 Enable Reminders</button>
+    <div style="height:10px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-home')">Back to Home</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: SERVICES                       -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-services">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Our Service Menu</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Category filters -->
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;margin-bottom:16px;">
+      <div style="flex-shrink:0;background:#F6FF00;color:#0a0a12;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:800;white-space:nowrap;">All Services</div>
+      <div style="flex-shrink:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:#aaa;white-space:nowrap;">Maintenance</div>
+      <div style="flex-shrink:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:#aaa;white-space:nowrap;">Repairs</div>
+      <div style="flex-shrink:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:#aaa;white-space:nowrap;">Diagnostics</div>
+      <div style="flex-shrink:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:#aaa;white-space:nowrap;">Seasonal</div>
+    </div>
+
+    <div class="section-label">Maintenance</div>
+    <div class="svc-card">
+      <div class="svc-icon">🛢️</div>
+      <div class="svc-info">
+        <div class="svc-name">Oil Change</div>
+        <div class="svc-desc">Full synthetic · 5,000 km interval</div>
+        <div style="margin-top:5px;"><span class="pill pill-yellow" style="font-size:9px;">Most Popular</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$49–79</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🛞</div>
+      <div class="svc-info">
+        <div class="svc-name">Tire Rotation & Balance</div>
+        <div class="svc-desc">Extends tire life · 8,000 km interval</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$35</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💧</div>
+      <div class="svc-info">
+        <div class="svc-name">Coolant Flush</div>
+        <div class="svc-desc">Prevents overheating · Biennial</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$89</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+
+    <div class="section-label">Repairs</div>
+    <div class="svc-card">
+      <div class="svc-icon">🛑</div>
+      <div class="svc-info">
+        <div class="svc-name">Brake Pad Replacement</div>
+        <div class="svc-desc">All 4 wheels · OEM-quality pads</div>
+        <div style="margin-top:5px;"><span class="pill pill-orange" style="font-size:9px;">High Demand</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$149</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔋</div>
+      <div class="svc-info">
+        <div class="svc-name">Battery Replacement</div>
+        <div class="svc-desc">Free battery test included</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$129</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🌡️</div>
+      <div class="svc-info">
+        <div class="svc-name">A/C System Service</div>
+        <div class="svc-desc">Recharge, leak check, cabin filter</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$119</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+
+    <div class="section-label">Diagnostics</div>
+    <div class="svc-card">
+      <div class="svc-icon">🔬</div>
+      <div class="svc-info">
+        <div class="svc-name">Full Multi-Point Inspection</div>
+        <div class="svc-desc">100-point check, digital report sent</div>
+        <div style="margin-top:5px;"><span class="pill pill-green" style="font-size:9px;">FREE with booking</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$0</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Add On</button>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💡</div>
+      <div class="svc-info">
+        <div class="svc-name">Check Engine Scan</div>
+        <div class="svc-desc">OBD-II full diagnostic readout</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="svc-price">$45</div>
+        <button class="btn-outline btn-sm" style="margin-top:8px;font-size:11px;padding:7px 12px;" onclick="showScreen('screen-book')">Book</button>
+      </div>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-book')">📅 Book a Service</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: PROFILE                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-profile">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">My Profile</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Profile card -->
+    <div class="card card-glow" style="background:linear-gradient(135deg,rgba(246,255,0,0.07),rgba(255,122,0,0.05));padding:20px;text-align:center;">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#F6FF00,#FF7A00);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#0a0a12;">A</div>
+      <div style="font-size:20px;font-weight:800;">Alex Johnson</div>
+      <div style="font-size:13px;color:#888;margin-top:2px;">alex.johnson@email.com</div>
+      <div style="font-size:12px;color:#FF7A00;margin-top:4px;">⭐ Star Member since 2022</div>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:flex;gap:10px;margin-top:14px;margin-bottom:22px;">
+      <div class="stat-box">
+        <div class="stat-val">12</div>
+        <div class="stat-key">Services</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">$847</div>
+        <div class="stat-key">Total Spent</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#FF7A00;">320</div>
+        <div class="stat-key">Star Points</div>
+      </div>
+    </div>
+
+    <!-- My vehicles -->
+    <div class="section-label">My Vehicles</div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      <div style="font-size:28px;">🚗</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;">2021 Honda Accord</div>
+        <div style="font-size:12px;color:#888;margin-top:1px;">VIN: 1HG...8432 · 54,200 km</div>
+      </div>
+      <span class="pill pill-green">Primary</span>
+    </div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;">
+      <div style="font-size:28px;">🚙</div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:700;">2019 Toyota Rav4</div>
+        <div style="font-size:12px;color:#888;margin-top:1px;">VIN: 2T3...9871 · 82,400 km</div>
+      </div>
+      <span class="pill pill-purple">Secondary</span>
+    </div>
+    <button class="btn-secondary" style="margin-top:10px;">+ Add Vehicle</button>
+
+    <!-- Service history -->
+    <div class="section-label">Service History</div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Oil Change + Filter</div>
+          <div style="font-size:11px;color:#888;margin-top:2px;">Nov 12, 2024 · Honda Accord</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:800;color:#F6FF00;">$69</div>
+          <span class="pill pill-green" style="font-size:9px;">Done</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin-bottom:10px;margin-top:10px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Tire Rotation</div>
+          <div style="font-size:11px;color:#888;margin-top:2px;">Sep 3, 2024 · Toyota Rav4</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:800;color:#F6FF00;">$35</div>
+          <span class="pill pill-green" style="font-size:9px;">Done</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin-top:10px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Brake Inspection</div>
+          <div style="font-size:11px;color:#888;margin-top:2px;">Jul 20, 2024 · Honda Accord</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:800;color:#F6FF00;">$0</div>
+          <span class="pill pill-green" style="font-size:9px;">Done</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming -->
+    <div class="section-label">Upcoming</div>
+    <div class="card card-glow" style="background:rgba(246,255,0,0.05);">
+      <div class="row-between">
+        <div class="row">
+          <div style="font-size:24px;">📅</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">Full Service</div>
+            <div style="font-size:11px;color:#888;">Jan 28 · 10:00 AM</div>
+          </div>
+        </div>
+        <span class="pill pill-yellow">Upcoming</span>
+      </div>
+      <div style="height:10px;"></div>
+      <button class="btn-outline btn-sm" style="width:100%;" onclick="showScreen('screen-book')">Reschedule</button>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-book')">Book New Service</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: MORE (hub for extras)          -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-more">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">More Options</div>
+  </div>
+  <div class="screen-wrap">
+
+    <div class="section-label">Features</div>
+    <div class="card" style="cursor:pointer;margin-bottom:10px;" onclick="showScreen('screen-reviews')">
+      <div class="row">
+        <div style="font-size:26px;width:44px;height:44px;background:rgba(246,255,0,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">⭐</div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:700;">Reviews & Ratings</div>
+          <div style="font-size:12px;color:#888;margin-top:1px;">See what customers say</div>
+        </div>
+        <div style="color:#666;font-size:18px;">›</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;margin-bottom:10px;" onclick="showScreen('screen-notifications')">
+      <div class="row">
+        <div style="font-size:26px;width:44px;height:44px;background:rgba(255,122,0,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">🔔</div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:700;">Notifications & Reminders</div>
+          <div style="font-size:12px;color:#888;margin-top:1px;">Appointment & service alerts</div>
+        </div>
+        <div style="color:#666;font-size:18px;">›</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;margin-bottom:10px;" onclick="showScreen('screen-map')">
+      <div class="row">
+        <div style="font-size:26px;width:44px;height:44px;background:rgba(140,80,255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">📍</div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:700;">Maps & Directions</div>
+          <div style="font-size:12px;color:#888;margin-top:1px;">Find our location</div>
+        </div>
+        <div style="color:#666;font-size:18px;">›</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;margin-bottom:10px;" onclick="showScreen('screen-profile')">
+      <div class="row">
+        <div style="font-size:26px;width:44px;height:44px;background:rgba(0,220,130,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:700;">Customer Profile</div>
+          <div style="font-size:12px;color:#888;margin-top:1px;">Vehicles, history & more</div>
+        </div>
+        <div style="color:#666;font-size:18px;">›</div>
+      </div>
+    </div>
+
+    <div class="section-label">Contact & Support</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="row-between" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;">📞 Call Us</div>
+        <div style="font-size:13px;color:#F6FF00;font-weight:700;">(555) 827-6600</div>
+      </div>
+      <div class="row-between" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;">📧 Email</div>
+        <div style="font-size:12px;color:#888;">hello@starautoca.re</div>
+      </div>
+      <div class="row-between">
+        <div style="font-size:13px;font-weight:700;">🕐 Hours</div>
+        <div style="font-size:12px;color:#888;text-align:right;">Mon–Sat<br>8:00 AM – 6:00 PM</div>
+      </div>
+    </div>
+
+    <!-- Promo banner -->
+    <div class="card" style="background:linear-gradient(135deg,rgba(255,122,0,0.15),rgba(246,255,0,0.08));border-color:rgba(255,122,0,0.25);text-align:center;padding:20px;">
+      <div style="font-size:26px;margin-bottom:8px;">🎁</div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Refer a Friend</div>
+      <div style="font-size:12px;color:#aaa;margin-bottom:14px;">Both you and your friend get $20 off your next service!</div>
+      <button class="btn-primary btn-sm" onclick="showScreen('screen-home')">Share Referral Code</button>
+    </div>
+
+    <div style="height:14px;"></div>
+    <div style="text-align:center;font-size:10px;color:#444;letter-spacing:0.5px;">STAR Auto Care App · v2.4.1</div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: REVIEWS                        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-reviews">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Reviews & Ratings</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Rating summary -->
+    <div class="card card-glow" style="background:linear-gradient(135deg,rgba(246,255,0,0.08),rgba(255,122,0,0.05));padding:20px;">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div style="text-align:center;">
+          <div style="font-size:52px;font-weight:900;color:#F6FF00;line-height:1;">4.9</div>
+          <div class="stars">★★★★★</div>
+          <div style="font-size:11px;color:#888;margin-top:4px;">248 reviews</div>
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <span style="font-size:11px;color:#aaa;width:10px;">5</span>
+            <div style="flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;"><div style="width:89%;height:100%;background:#F6FF00;border-radius:10px;"></div></div>
+            <span style="font-size:11px;color:#888;">89%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <span style="font-size:11px;color:#aaa;width:10px;">4</span>
+            <div style="flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;"><div style="width:8%;height:100%;background:#FF7A00;border-radius:10px;"></div></div>
+            <span style="font-size:11px;color:#888;">8%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <span style="font-size:11px;color:#aaa;width:10px;">3</span>
+            <div style="flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;"><div style="width:2%;height:100%;background:#888;border-radius:10px;"></div></div>
+            <span style="font-size:11px;color:#888;">2%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <span style="font-size:11px;color:#aaa;width:10px;">2</span>
+            <div style="flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;"><div style="width:1%;height:100%;background:#555;border-radius:10px;"></div></div>
+            <span style="font-size:11px;color:#888;">1%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:11px;color:#aaa;width:10px;">1</span>
+            <div style="flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;"><div style="width:0%;height:100%;background:#444;border-radius:10px;"></div></div>
+            <span style="font-size:11px;color:#888;">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Recent Reviews</div>
+
+    <div class="review-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="row">
+          <div class="avatar avatar-y">S</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">Sarah M.</div>
+            <div class="stars" style="font-size:12px;">★★★★★</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#555;">2 days ago</div>
+      </div>
+      <p style="font-size:13px;color:#ccc;line-height:1.5;">Absolutely love STAR Auto Care! They did my oil change and tire rotation in under an hour. The digital inspection report they sent was so detailed. Will be back!</p>
+      <div style="margin-top:8px;"><span class="pill pill-yellow" style="font-size:9px;">Oil Change</span></div>
+    </div>
+
+    <div class="review-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="row">
+          <div class="avatar avatar-o">J</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">James T.</div>
+            <div class="stars" style="font-size:12px;">★★★★★</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#555;">5 days ago</div>
+      </div>
+      <p style="font-size:13px;color:#ccc;line-height:1.5;">Brought my RAV4 in for brake work. They diagnosed the issue quickly and the repair was done same day. The app reminders are a game-changer — never forget a service again!</p>
+      <div style="margin-top:8px;"><span class="pill pill-orange" style="font-size:9px;">Brake Repair</span></div>
+    </div>
+
+    <div class="review-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="row">
+          <div class="avatar" style="background:rgba(140,80,255,0.15);color:#a070ff;">L</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">Linda C.</div>
+            <div class="stars" style="font-size:12px;">★★★★★</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#555;">1 week ago</div>
+      </div>
+      <p style="font-size:13px;color:#ccc;line-height:1.5;">Super easy booking through the app. The mechanic explained everything clearly and the price was fair. Professional team, clean shop. Highly recommend.</p>
+      <div style="margin-top:8px;"><span class="pill pill-purple" style="font-size:9px;">Full Inspection</span></div>
+    </div>
+
+    <div class="review-card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="row">
+          <div class="avatar" style="background:rgba(0,220,130,0.1);color:#00dc82;">M</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">Mike R.</div>
+            <div class="stars" style="font-size:12px;">★★★★<span style="color:#444;">★</span></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#555;">2 weeks ago</div>
+      </div>
+      <p style="font-size:13px;color:#ccc;line-height:1.5;">Great service overall! A/C is working perfectly now. Took a little longer than expected but they kept me updated throughout. Would come back.</p>
+      <div style="margin-top:8px;"><span class="pill pill-green" style="font-size:9px;">A/C Service</span></div>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-secondary">Load More Reviews</button>
+    <div style="height:10px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-book')">Book Your Service</button>
+    <div style="height:10px;"></div>
+    <button class="btn-outline" style="width:100%;padding:12px;" onclick="showScreen('screen-more')">← Back</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: NOTIFICATIONS                  -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-notifications">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Notifications & Reminders</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Toggle settings -->
+    <div class="section-label">Reminder Settings</div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Appointment Reminders</div>
+          <div style="font-size:11px;color:#888;margin-top:1px;">24h & 1h before service</div>
+        </div>
+        <div style="width:44px;height:24px;background:#F6FF00;border-radius:12px;position:relative;cursor:pointer;">
+          <div style="width:20px;height:20px;background:#0a0a12;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin:14px 0;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Service Due Alerts</div>
+          <div style="font-size:11px;color:#888;margin-top:1px;">Mileage & time-based</div>
+        </div>
+        <div style="width:44px;height:24px;background:#F6FF00;border-radius:12px;position:relative;cursor:pointer;">
+          <div style="width:20px;height:20px;background:#0a0a12;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin:14px 0;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Promotions & Offers</div>
+          <div style="font-size:11px;color:#888;margin-top:1px;">Seasonal deals & discounts</div>
+        </div>
+        <div style="width:44px;height:24px;background:rgba(255,255,255,0.1);border-radius:12px;position:relative;cursor:pointer;">
+          <div style="width:20px;height:20px;background:#666;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between" style="margin-top:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Ready for Pickup</div>
+          <div style="font-size:11px;color:#888;margin-top:1px;">When your vehicle is ready</div>
+        </div>
+        <div style="width:44px;height:24px;background:#F6FF00;border-radius:12px;position:relative;cursor:pointer;">
+          <div style="width:20px;height:20px;background:#0a0a12;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification inbox -->
+    <div class="section-label">Recent Notifications</div>
+    <div class="card">
+      <div class="notif-item">
+        <div class="notif-dot yellow"></div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">Appointment Tomorrow!</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px;">Your Full Service is scheduled for Tue Jan 28 at 10:00 AM. See you soon!</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;">2 hours ago</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-dot orange"></div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">Service Due Soon</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px;">Your Honda Accord is due for an oil change in ~800 km. Book now to lock in your slot.</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;">Yesterday · 9:15 AM</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-dot yellow"></div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">Vehicle Ready! 🎉</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px;">Your Toyota Rav4 tire rotation is complete. You can pick up anytime before 6 PM.</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;">Nov 12, 2024</div>
+        </div>
+      </div>
+      <div class="notif-item" style="border-bottom:none;">
+        <div class="notif-dot gray"></div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">Winter Special — 20% Off</div>
+          <div style="font-size:11px;color:#aaa;margin-top:2px;">Book any brake service in January and save 20%. Use code WINTER20 at checkout.</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;">Jan 10, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-book')">Book a Service</button>
+    <div style="height:10px;"></div>
+    <button class="btn-outline" style="width:100%;padding:12px;" onclick="showScreen('screen-more')">← Back to More</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN: MAP & DIRECTIONS               -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen" id="screen-map">
+  <div class="app-header">
+    <div class="wordmark"><span>STAR</span> <em>Auto</em> Care</div>
+    <div class="header-sub">Maps & Directions</div>
+  </div>
+  <div class="screen-wrap">
+
+    <!-- Map visual -->
+    <div class="map-box">
+      <div style="font-size:44px;z-index:1;">📍</div>
+      <div class="map-label">STAR Auto Care</div>
+      <div class="map-addr">482 Industrial Blvd, Unit 5</div>
+      <!-- Fake grid lines -->
+      <div style="position:absolute;inset:0;opacity:0.07;background:repeating-linear-gradient(0deg,#fff 0px,transparent 1px,transparent 30px),repeating-linear-gradient(90deg,#fff 0px,transparent 1px,transparent 40px);"></div>
+      <div style="position:absolute;bottom:16px;right:16px;background:rgba(246,255,0,0.15);border:1px solid rgba(246,255,0,0.3);border-radius:8px;padding:5px 10px;font-size:11px;color:#F6FF00;font-weight:700;z-index:2;">1.4 km away</div>
+    </div>
+
+    <!-- Address card -->
+    <div style="margin-top:14px;"></div>
+    <div class="card card-glow">
+      <div class="row" style="margin-bottom:12px;">
+        <div style="font-size:26px;">📍</div>
+        <div>
+          <div style="font-size:16px;font-weight:800;">STAR Auto Care</div>
+          <div style="font-size:13px;color:#aaa;margin-top:2px;">482 Industrial Blvd, Unit 5<br>Toronto, ON M5V 2K3</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <button class="btn-primary btn-sm" onclick="showScreen('screen-home')">🗺️ Open Maps</button>
+        <button class="btn-secondary btn-sm" onclick="showScreen('screen-home')">🚗 Navigate</button>
+      </div>
+    </div>
+
+    <!-- Hours -->
+    <div class="section-label">Hours of Operation</div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:600;">Monday – Friday</span>
+        <span style="font-size:13px;color:#F6FF00;font-weight:700;">8:00 AM – 6:00 PM</span>
+      </div>
+      <div class="row-between" style="margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:600;">Saturday</span>
+        <span style="font-size:13px;color:#F6FF00;font-weight:700;">9:00 AM – 4:00 PM</span>
+      </div>
+      <div class="row-between">
+        <span style="font-size:13px;font-weight:600;">Sunday</span>
+        <span style="font-size:13px;color:#555;font-weight:700;">Closed</span>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#00dc82;box-shadow:0 0 6px #00dc82;flex-shrink:0;"></div>
+        <span style="font-size:12px;font-weight:700;color:#00dc82;">Open Now</span>
+        <span style="font-size:12px;color:#888;">· Closes at 6:00 PM today</span>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section-label">Contact</div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <div class="row" style="gap:10px;">
+          <div style="font-size:20px;">📞</div>
+          <div>
+            <div style="font-size:12px;color:#888;">Phone</div>
+            <div style="font-size:14px;font-weight:700;">(555) 827-6600</div>
+          </div>
+        </div>
+        <button class="btn-outline btn-sm" style="font-size:11px;padding:8px 14px;" onclick="showScreen('screen-home')">Call</button>
+      </div>
+      <div class="row-between">
+        <div class="row" style="gap:10px;">
+          <div style="font-size:20px;">📧</div>
+          <div>
+            <div style="font-size:12px;color:#888;">Email</div>
+            <div style="font-size:14px;font-weight:700;">hello@starautoca.re</div>
+          </div>
+        </div>
+        <button class="btn-outline btn-sm" style="font-size:11px;padding:8px 14px;" onclick="showScreen('screen-home')">Email</button>
+      </div>
+    </div>
+
+    <!-- Nearby landmarks -->
+    <div class="section-label">Nearby Landmarks</div>
+    <div class="card" style="font-size:13px;color:#aaa;line-height:1.8;">
+      🏪 Across from Northgate Shopping Centre<br>
+      🚇 5-min walk from Bloor Station (Line 2)<br>
+      🅿️ Free parking — Lot B, 20 spaces available
+    </div>
+
+    <div style="height:14px;"></div>
+    <button class="btn-primary" onclick="showScreen('screen-book')">📅 Book an Appointment</button>
+    <div style="height:10px;"></div>
+    <button class="btn-outline" style="width:100%;padding:12px;" onclick="showScreen('screen-more')">← Back to More</button>
+
+  </div>
+</div>
+
+<script>
+function showScreen(id){
+  var s=document.querySelectorAll('.screen');
+  for(var i=0;i<s.length;i++){s[i].classList.remove('active');}
+  var el=document.getElementById(id);
+  if(el){el.classList.add('active');}
+  var t=document.querySelectorAll('.tab');
+  for(var j=0;j<t.length;j++){t[j].classList.remove('tabon');}
+  var bt=document.getElementById('tab-'+id.replace('screen-',''));
+  if(bt){bt.classList.add('tabon');}
+  window.scrollTo(0,0);
+}
+
+// Slot tap interaction
+document.addEventListener('DOMContentLoaded',function(){
+  var slots=document.querySelectorAll('.slot:not(.taken)');
+  slots.forEach(function(slot){
+    slot.addEventListener('click',function(){
+      slots.forEach(function(s){s.classList.remove('selected');});
+      slot.classList.add('selected');
+    });
+  });
+});
+</script>
+<style>.screen{display:none!important}.screen.active{display:block!important}.tab.tabon{opacity:1!important;filter:brightness(1.4)}</style>
+<script>
+(function(){
+  function showScreen(id){
+    if(id && id.indexOf('screen-')!==0){id='screen-'+id;}
+    var s=document.querySelectorAll('.screen');
+    for(var i=0;i<s.length;i++){s[i].classList.remove('active');}
+    var el=document.getElementById(id)||document.querySelector('.screen[data-screen="'+id.replace('screen-','')+'"]');
+    if(el){el.classList.add('active');}
+    var t=document.querySelectorAll('.tab');
+    for(var j=0;j<t.length;j++){t[j].classList.remove('tabon');}
+    var bt=document.getElementById('tab-'+id.replace('screen-',''));
+    if(bt){bt.classList.add('tabon');}
+    window.scrollTo(0,0);
+  }
+  window.showScreen=showScreen;
+  document.addEventListener('DOMContentLoaded',function(){
+    // Make sure at least one screen is visible on load.
+    var screens=document.querySelectorAll('.screen');
+    if(screens.length){
+      var anyActive=document.querySelector('.screen.active');
+      if(!anyActive){screens[0].classList.add('active');}
+    }
+    // Backup: wire any element that references showScreen via data-nav too.
+    var navs=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<navs.length;k++){
+      (function(n){n.addEventListener('click',function(){showScreen(n.getAttribute('data-nav'));});})(navs[k]);
+    }
+  });
+})();
+</script></body>
+</html>
